@@ -32,14 +32,14 @@ T03	        0	0	    1	0	0
 T04        	0	0	    1	1	0
 T05	        0	1	    0	0	0
 T06      	  0	1	    0	1	0
-T07     	  0	1	    1	0	0
+T07     	   0	1	    1	0	0
 T08	        0	1	    1	1	1
 T09	        1	0	    0	0	0
 T10	        1	0	    0	1	0
-T11       	1	0	    1	0	0
+T11        	1	0	    1	0	0
 T12      	  1	0	    1	1	0
 T13	        1	1	    0	0	0
-T14       	1	1	    0	1	0
+T14       	 1	1	    0	1	0
 T15	        1	1	    1	0	0
 T16	        1	1	    1	1	0
 ## Boolean expression
@@ -57,10 +57,10 @@ Valid inputs: Each signal must be present and have a binary value of 0 or 1.
 ## Clock and reset assumptions
 The supplied data does not specify clock timing. This implementation is treated as combinational logic with active-high reset and enable. Reset forces the output to 0.
 No clock edge or stored state is modeled.
-Test	Input	                                                 Expected	Observed	 Status
-T01 – Normal input	reset=0, enable=1, A=1, B=1  	               1	           1	 Pass
-T02 – Missing input	reset=0, enable=1, A=1, B=blank    	Reject missing field	Not run	 Pending
-T03 – Constraint violation	reset=0, enable=1, A=2, B=1	Reject nonbinary value	Not run	 Pending
+Test	Input	                                                 Expected	Observed	   Status
+T01 – Normal input	reset=0, enable=1, A=1, B=1  	               1	           1	  Pass
+T02 – Missing input	reset=0, enable=1, A=1, B=blank    	   Reject missing field	 Not run	 Pending
+T03 – Constraint violation	reset=0, enable=1, A=2, B=1	  Reject nonbinary value 	Not run	 Pending
 ## Tools and procedure
 Python was used to read the practice CSV, evaluate the expression for each record and compare the calculated output with the supplied expected output. 
 The original input file should be retained unchanged. The truth table and validation results should be saved separately.
