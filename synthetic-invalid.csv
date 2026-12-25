@@ -1,3 +1,0 @@
-# SYNTHETIC: input_a = 2 is not binary
-case_id,reset,enable,input_a,input_b,expected_output
-X02,0,1,2,1,0
