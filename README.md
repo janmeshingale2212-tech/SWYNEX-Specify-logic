@@ -1,41 +1,49 @@
 # Task 1: Specify logic
 
-Logic specification for a small simulated digital controller.
+This is my first task for the VLSI internship. It is a small digital controller where the output is 1 only when reset is off and enable, input A and input B are all 1.
 
 ## Files
-- truth-table.md: truth table and clock/reset assumptions (main output)
-- data/: practice data and dictionary (unchanged) and two synthetic bad inputs
-- rtl/, tb/: Verilog design and testbench
-- scripts/check_inputs.py: rejects missing or non-binary values
+- truth-table.md: truth table and clock/reset notes
+- data/: practice data, data dictionary and two bad inputs I used for testing (synthetic)
+- rtl/: Verilog design
+- tb/: testbench
+- scripts/: Python check for missing or wrong values
 - results/: logs and validation.csv
 
 ## Tools
-Icarus Verilog and Python 3
+Notepad++, EDA Playground (Icarus Verilog 12.0) and Python 3 for the input check.
 
-## Workflow (input to output)
-1. Read the 16 rows of practice data. Only T08 gives output 1.
-2. Wrote the rule and truth table from that.
-3. Implemented it in Verilog with a registered output.
-4. Checked the input files, then simulated all 16 rows.
+## Steps
+1. Went through the 16 rows of practice data. Only T08 gives output 1.
+2. Made the truth table from it.
+3. Used a Verilog design with a clocked output and a testbench that reads the data file.
+4. Simulated it and checked the expected and observed outputs.
 
-## How to run (from this folder)
+## Running on EDA Playground
+1. Put rtl/controller.v in design.sv and tb/tb_controller.v in testbench.sv.
+2. Add a file named practice-data.csv and paste in the data.
+3. In the testbench, change "data/practice-data.csv" to "practice-data.csv".
+4. Select Icarus Verilog 12.0 and click Run.
+
+The
+The log should end with Total=16 Errors=0.
+
+## Input check
 ```
 python3 scripts/check_inputs.py data/practice-data.csv
 python3 scripts/check_inputs.py data/synthetic-missing.csv
 python3 scripts/check_inputs.py data/synthetic-invalid.csv
-iverilog -o sim rtl/controller.v tb/tb_controller.v
-vvp sim
 ```
-The two synthetic files should print REJECTED. This is the expected result.
+The last two should say REJECTED.
 
 ## Assumptions
-- One clock; the output changes on the rising edge.
-- Reset is synchronous, active high, and overrides enable.
-- When enable is 0, the output becomes 0.
-- Inputs are stable before the rising edge.
-- Clock and reset behaviour are not given in the practice data, so these are design choices.
+- One clock, output changes on the rising edge.
+- Reset is synchronous, active high, and comes before enable.
+- If enable is 0, the output is 0.
+- Inputs are stable before the clock edge.
+- The data does not mention clock or reset type, so I treated these as design choices.
 
 ## Limitations
-- Simulation only, not tested on hardware.
-- Setup and hold timing is not tested.
-- The input check is a separate step, run before simulation.
+- Only simulated, not tested on hardware.
+- Setup and hold timing is not checked.
+- The Python check has to be run separately
