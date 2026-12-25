@@ -1,4 +1,4 @@
-#Task 1: Specify logic
+# Task 1: Specify logic
 
 Logic specification for a small simulated digital controller.
 
