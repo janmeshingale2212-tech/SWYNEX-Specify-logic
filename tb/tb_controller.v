@@ -13,7 +13,7 @@ module tb_controller;
     initial begin
         $dumpfile("waves.vcd");
         $dumpvars(0, tb_controller);
-        fd = $fopen("data/practice-data.csv", "r");
+        fd = $fopen("practice-data.csv", "r");
         if (fd == 0) begin $display("Cannot open data file"); $finish; end
         n = $fgets(line, fd);   // skip header
         while ($fgets(line, fd)) begin
