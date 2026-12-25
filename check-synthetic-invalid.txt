@@ -1,0 +1,1 @@
+X02: REJECTED, input_a is not 0 or 1 ('2')

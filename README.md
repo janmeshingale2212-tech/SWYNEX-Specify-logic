@@ -1,9 +1,5 @@
-# SWYNEX-Specify-logic
-SWYNEX VLSI Internship – Task 01: Specify Logic. Digital controller truth table, clock and reset assumptions, and validation results.
- Task 01 – Specify Logic
+# Task 1: Specify logic
 
-## Objective
-Define and validate the input-output behavior of a simulated digital controller using the supplied synthetic practice data.
 Logic specification for a small simulated digital controller.
 
 ## Files
@@ -31,4 +27,3 @@ Icarus Verilog and Python 3
 - Simulation only, not tested on hardware.
 - Setup and hold timing is not tested.
 - The input check is a separate step, run before simulation.
-

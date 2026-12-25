@@ -1,0 +1,3 @@
+# SYNTHETIC: enable is left empty
+case_id,reset,enable,input_a,input_b,expected_output
+X01,0,,1,1,0
