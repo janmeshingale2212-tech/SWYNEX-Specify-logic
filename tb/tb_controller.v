@@ -11,6 +11,8 @@ module tb_controller;
     always #5 clk = ~clk;
 
     initial begin
+        $dumpfile("waves.vcd");
+        $dumpvars(0, tb_controller);
         fd = $fopen("data/practice-data.csv", "r");
         if (fd == 0) begin $display("Cannot open data file"); $finish; end
         n = $fgets(line, fd);   // skip header
