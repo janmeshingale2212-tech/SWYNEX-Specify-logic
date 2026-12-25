@@ -1,4 +1,4 @@
-Task 1: Specify logic
+#Task 1: Specify logic
 
 Logic specification for a small simulated digital controller.
 
@@ -39,4 +39,3 @@ The two synthetic files should print REJECTED. This is the expected result.
 - Simulation only, not tested on hardware.
 - Setup and hold timing is not tested.
 - The input check is a separate step, run before simulation.
-````
