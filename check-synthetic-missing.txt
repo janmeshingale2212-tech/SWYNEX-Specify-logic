@@ -1,1 +1,0 @@
-X01: REJECTED, enable is missing ('')
