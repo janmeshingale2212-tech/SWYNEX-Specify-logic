@@ -1,4 +1,4 @@
-# Task 1: Specify logic
+Task 1: Specify logic
 
 Logic specification for a small simulated digital controller.
 
@@ -19,11 +19,24 @@ Icarus Verilog and Python 3
 4. Checked the input files, then simulated all 16 rows.
 
 ## How to run (from this folder)
-    python3 scripts/check_inputs.py data/practice-data.csv
-    iverilog -o sim rtl/controller.v tb/tb_controller.v
-    vvp sim
+```
+python3 scripts/check_inputs.py data/practice-data.csv
+python3 scripts/check_inputs.py data/synthetic-missing.csv
+python3 scripts/check_inputs.py data/synthetic-invalid.csv
+iverilog -o sim rtl/controller.v tb/tb_controller.v
+vvp sim
+```
+The two synthetic files should print REJECTED. This is the expected result.
+
+## Assumptions
+- One clock; the output changes on the rising edge.
+- Reset is synchronous, active high, and overrides enable.
+- When enable is 0, the output becomes 0.
+- Inputs are stable before the rising edge.
+- Clock and reset behaviour are not given in the practice data, so these are design choices.
 
 ## Limitations
 - Simulation only, not tested on hardware.
 - Setup and hold timing is not tested.
 - The input check is a separate step, run before simulation.
+````
